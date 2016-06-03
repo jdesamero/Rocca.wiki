@@ -53,3 +53,47 @@ $oModel->save();
 $iModelId = $oModel->getId();
 
 ```
+
+PHP Layout/Service
+
+```php
+<?php
+
+protected $_aParams = array();
+
+public function start() {
+
+	$aSomeCollection =  ... ;
+	$aOtherCollection =  ... ;
+	
+	$this
+		->setParamSome( $aSomeCollection )
+		->setParamOther( $aOtherCollection )
+	;
+
+	// -- or --
+
+	$this->_setParam( [
+		'some' => $aSomeCollection,
+		'other' => $aOtherCollection
+	] );
+}
+
+public function echoHeadLate() {
+
+	// $this->_echoJson( $aSome )
+	// $this->_getJson( $aSome ), convenience method for Rocca_Json::encode( $aSome )
+	
+	// $this->_echoParamsAsJson()
+	// $this->_getParamsAsJson(), convenience method for $this->_getJson( $this->_aParams )
+	
+	?>
+	<script type="text/javascript">
+	
+	var oParams = <?php $this->echoParamsAsJson(); ?>
+	
+	</script>
+	<?php
+}
+
+```
