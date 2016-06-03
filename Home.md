@@ -59,41 +59,57 @@ PHP Layout/Service
 ```php
 <?php
 
-protected $_aParams = array();
+class Rloc_Layout_Home extends Rocca_App_Layout
+{
 
-public function start() {
-
-	$aSomeCollection =  ... ;
-	$aOtherCollection =  ... ;
+	protected $_aParams = array();
 	
-	$this
-		->setParamSome( $aSomeCollection )
-		->setParamOther( $aOtherCollection )
-	;
+	public function start() {
+	
+		$aSomeCollection =  ... ;
+		$aOtherCollection =  ... ;
+		
+		$this
+			->setParamSome( $aSomeCollection )
+			->setParamOther( $aOtherCollection )
+		;
+	
+		// -- or --
+	
+		$this->_setParam( [
+			'some' => $aSomeCollection,
+			'other' => $aOtherCollection
+		] );
+	}
+	
+	public function echoHeadLate() {
+	
+		// $this->_echoJson( $aSome )
+		// $this->_getJson( $aSome ), convenience method for Rocca_Json::encode( $aSome )
+		
+		// $this->_echoParamsAsJson()
+		// $this->_getParamsAsJson(), convenience method for $this->_getJson( $this->_aParams )
+		
+		?>
+		<script type="text/javascript">
+		
+		var oParams = <?php $this->echoParamsAsJson(); ?>
+		
+		</script>
+		<?php
+	}
 
-	// -- or --
-
-	$this->_setParam( [
-		'some' => $aSomeCollection,
-		'other' => $aOtherCollection
-	] );
 }
 
-public function echoHeadLate() {
 
-	// $this->_echoJson( $aSome )
-	// $this->_getJson( $aSome ), convenience method for Rocca_Json::encode( $aSome )
-	
-	// $this->_echoParamsAsJson()
-	// $this->_getParamsAsJson(), convenience method for $this->_getJson( $this->_aParams )
-	
-	?>
-	<script type="text/javascript">
-	
-	var oParams = <?php $this->echoParamsAsJson(); ?>
-	
-	</script>
-	<?php
+
+class Rloc_Service_Home extends Rocca_App_Service
+{
+
+	protected $_aParams = array();
+
+
+
 }
 
 ```
